@@ -19,6 +19,7 @@
   // Mã PHP của bạn
   echo "Hello, World!";
 ?>
+``` 
 
 ### 1.2.2 Câu lệnh và dấu chấm phẩy
 - Mỗi câu lệnh trong PHP đều kết thúc bằng dấu chấm phẩy (;). Nó đóng vai trò như một bộ phân cách, cho phép bạn viết nhiều câu lệnh trên cùng một dòng.
@@ -27,7 +28,7 @@
   echo "Đây là câu lệnh thứ nhất.";
   echo " Đây là câu lệnh thứ hai.";
 ?>
-
+```
 
 
 ### 1.3 Cấu trúc điều khiển
