@@ -7,6 +7,9 @@
 ### Các đặc điểm chính của PHP
 - Dễ học: PHP có cú pháp đơn giản, tương tự như ngôn ngữ C, người mới bắt đầu dễ tiếp cận.
 - Tương thích với nhiều nền tảng: Windows, Linux, macOS, ...
+- Hỗ trợ đa dạng cơ sở dữ liệu: MySQL, PostgreSQL, Oracle, ...
+- Cộng đồng lớn: cung cấp nhiều tài liệu, diễn đàn và hỗ trợ.
+
 ### 1.2 Cú pháp PHP
 ### 1.3 Cấu trúc điều khiển
 ### 1.4 Hàm
