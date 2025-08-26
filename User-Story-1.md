@@ -29,7 +29,15 @@
   echo " Đây là câu lệnh thứ hai.";
 ?>
 ```
-
+### 1.2.3 Biến
+- Biến trong PHP bắt đầu bằng ký tự $ và có thể chứa các giá trị như chuỗi, số, mảng, ...
+```php
+<?php
+  $name = "John Doe";
+  $age = 30;
+  echo "Tên của tôi là " . $name . " và tôi " . $age . " tuổi.";
+?>
+```
 
 ### 1.3 Cấu trúc điều khiển
 ### 1.4 Hàm
