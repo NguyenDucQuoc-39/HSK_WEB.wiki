@@ -33,8 +33,8 @@
 - Biến trong PHP bắt đầu bằng ký tự $ và có thể chứa các giá trị như chuỗi, số, mảng, ...
 ```php
 <?php
-  $name = "John Doe";
-  $age = 30;
+  $name = "Nguyễn Đức Quốc";
+  $age = 21;
   echo "Tên của tôi là " . $name . " và tôi " . $age . " tuổi.";
 ?>
 ```
