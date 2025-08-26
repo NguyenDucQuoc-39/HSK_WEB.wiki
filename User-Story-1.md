@@ -12,10 +12,13 @@
 
 ### 1.2 Cú pháp PHP
 ### 1.2.1 Thẻ PHP
-- Mọi chương trình PHP bắt đầu và kết thúc bằng một thẻ PHP. Ví dụ:
-``` <?php 
-``` // nội dung đoạn mã 
-``` ?>
+- Mọi chương trình PHP bắt đầu và kết thúc bằng một thẻ PHP  `<?php` và `?>`. Ví dụ:
+
+```php
+<?php
+  // Mã PHP của bạn
+  echo "Hello, World!";
+?>
 ### 1.3 Cấu trúc điều khiển
 ### 1.4 Hàm
 ### 1.5 Vai trò của PHP trong phát triển ứng dụng web
