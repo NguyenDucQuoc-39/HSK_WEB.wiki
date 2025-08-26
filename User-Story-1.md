@@ -18,7 +18,8 @@
 <?php
   // Mã PHP của bạn
   echo "Hello, World!";
-?>
+?> ```
+
 ### 1.3 Cấu trúc điều khiển
 ### 1.4 Hàm
 ### 1.5 Vai trò của PHP trong phát triển ứng dụng web
