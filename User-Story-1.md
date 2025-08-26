@@ -14,8 +14,8 @@
 ### 1.2.1 Thẻ PHP
 - Mọi chương trình PHP bắt đầu và kết thúc bằng một thẻ PHP. Ví dụ:
 ``` <?php 
-// nội dung đoạn mã 
-    ?> ```
+``` // nội dung đoạn mã 
+``` ?>
 ### 1.3 Cấu trúc điều khiển
 ### 1.4 Hàm
 ### 1.5 Vai trò của PHP trong phát triển ứng dụng web
