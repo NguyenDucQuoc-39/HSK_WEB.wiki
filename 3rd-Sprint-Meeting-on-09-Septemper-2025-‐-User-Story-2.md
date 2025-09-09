@@ -9,17 +9,47 @@
 - ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' :
 ```
 Route::middleware('auth')->group(function () {
+
     // phương thức edit của ProfileController để hiển thị trang chỉnh sửa thông tin cá nhân
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
     //  gửi form cập nhật thông tin, Laravel gọi phương thức update của ProfileController.
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
     //  xóa tài khoản, Laravel gọi phương thức destroy của ProfileController
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 ```
 ### 2. Controller in Laravel
 - Controllers xử lý các yêu cầu HTTP đến và trả về phản hồi. Khi có yêu cầu HTTP đến URL cụ thể thì Routing sẽ tìm Controller nào được gọi để xử lý yêu cầu đó.
 - Controllers sẽ làm các tác vụ như truy xuất CSDL hoặc xác thực đầu vào của người dùng...
+### Code
+- Ví dụ về Controller (xử lý logic) cho phần Hồ Sơ Cá Nhân:
+```
+<?php
+// ...existing code...
+public function edit(Request $request)
+{
+    // Lấy thông tin user hiện tại và truyền sang view
+    return view('profile.edit', [
+        'user' => $request->user(),
+    ]);
+}
 
+public function update(Request $request)
+{
+    // Xử lý cập nhật thông tin user
+    $request->user()->update($request->all());
+    return redirect()->route('profile.edit')->with('status', 'Profile updated!');
+}
+
+public function destroy(Request $request)
+{
+    // Xử lý xóa tài khoản user
+    $request->user()->delete();
+    return redirect('/')->with('status', 'Account deleted!');
+}
+// ...existing code...
+```
 ### 3. View in Laravel
 - View là các template Blade được sử dụng để tạo ra HTML hiển thị nội dung cho người dùng.
 - Để dùng View trong Laravel thì phải trả nó về từ phương thức Controller, Controller sẽ quyết định thông tin nào được gửi và hiện thị ở View.
