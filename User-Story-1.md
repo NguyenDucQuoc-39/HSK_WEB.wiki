@@ -1,6 +1,6 @@
 # PHP Programming
 ## Chương 1: Giới thiệu về PHP và Laravel Khóa Coursera (Khóa 1) 
-### 1.1 Giới thiệu về PHP
+### 1 Giới thiệu về PHP
 ### Định nghĩa:
 - PHP (Hypertext Preprocessor) là một ngôn ngữ lập trình kịch bản mã nguồn mở được sử dụng chủ yếu để phát triển web động. Nó có thể được nhúng trực tiếp vào mã HTML, giúp tạo ra các trang web có nội dung thay đổi linh hoạt thay vì chỉ hiển thị nội dung tĩnh.
 
@@ -10,8 +10,8 @@
 - Hỗ trợ đa dạng cơ sở dữ liệu: MySQL, PostgreSQL, Oracle, ...
 - Cộng đồng lớn: cung cấp nhiều tài liệu, diễn đàn và hỗ trợ.
 
-### 1.2 Cú pháp PHP
-### 1.2.1 Thẻ PHP
+### 2 Cú pháp PHP
+### 2.1 Thẻ PHP
 - Mọi chương trình PHP bắt đầu và kết thúc bằng một thẻ PHP  `<?php` và `?>`. Ví dụ:
 
 ```
@@ -21,7 +21,7 @@
 ?>
 ``` 
 
-### 1.2.2 Câu lệnh và dấu chấm phẩy
+### 2.2 Câu lệnh và dấu chấm phẩy
 - Mỗi câu lệnh trong PHP đều kết thúc bằng dấu chấm phẩy (;). Nó đóng vai trò như một bộ phân cách, cho phép bạn viết nhiều câu lệnh trên cùng một dòng.
 ```
 <?php
@@ -29,7 +29,7 @@
   echo " Đây là câu lệnh thứ hai.";
 ?>
 ```
-### 1.2.3 Biến
+### 2.3 Biến
 - Biến trong PHP bắt đầu bằng ký tự $ và có thể chứa các giá trị như chuỗi, số, mảng. Ví dụ:
 ```
 <?php
@@ -38,8 +38,8 @@
   echo "Tên của tôi là " . $name . " và tôi " . $age . " tuổi.";
 ?>
 ```
-### 1.3 Các kiểu dữ liệu cơ bản
-### 1.3.1 String (chuỗi)
+### 3 Các kiểu dữ liệu cơ bản
+### 3.1 String (chuỗi)
 - Là tập hợp ký tự, đặt trong dấu nháy đơn ' ' hoặc nháy kép " ". Ví dụ:
 ```
 <?php
@@ -52,14 +52,14 @@ echo $loichao . " " . $ten; // Xin chào Nguyễn Đức Quốc
 ```
 echo "Tôi tên là $ten"; // Tôi tên là Nguyễn Đức Quốc
 ```
-### 1.3.2 Integer (Số Nguyên)
+### 3.2 Integer (Số Nguyên)
 - Là số nguyên, dương hoặc âm, không có phần thập phân. Ví dụ:
 ```
 <?php
 $tuoi = 21;
 echo $tuoi; // 21
 ```
-### 1.3.3 Float / Double (Số thực)
+### 3.3 Float / Double (Số thực)
 - Là số có phần thập phân. Ví dụ:
 ```  
 <?php
@@ -68,7 +68,7 @@ $soAm = -1.25;
 
 echo $pi + $soAm; // 1.89159
 ```
-### 1.3.4 Boolean
+### 3.4 Boolean
 - Chỉ có hai giá trị: true hoặc false. Thường dùng trong điều kiện. Ví dụ:
 ```
 <?php
@@ -80,7 +80,7 @@ if ($kiemtra) {
     echo "Sai rồi!";
 }
 ```
-### 1.3.5 Array (Mảng)
+### 3.5 Array (Mảng)
 - Mảng là tập hợp nhiều giá trị. Ví dụ:
 ```
 <?php
@@ -93,7 +93,7 @@ echo $mang[1]; // Cam
 $sinhvien = ["ten" => "Quoc", "tuoi" => 20];
 echo $sinhvien["ten"]; // Quoc
 ```
-### 1.3.6 Object (Đối tượng)
+### 3.6 Object (Đối tượng)
 - Được tạo từ **class** trong PHP.
 ```
 <?php
@@ -110,8 +110,8 @@ class Nguoi {
 $ng = new Nguoi("Quoc");
 echo $ng->chao(); // Xin chào, tôi là Quoc
 ```
-### 1.4 Cấu trúc điều khiển
-### 1.4.1 If - Else
+### 4 Cấu trúc điều khiển
+### 4.1 If - Else
 ```
 if ($tuoi >= 18) {
     echo "Đủ tuổi.";
@@ -119,7 +119,7 @@ if ($tuoi >= 18) {
     echo "Chưa đủ tuổi.";
 }
 ```
-### 1.4.2 Switch
+### 4.2 Switch
 ``` 
 $ngay = "Thứ 2";
 switch ($ngay) {
@@ -134,7 +134,7 @@ switch ($ngay) {
 }
 ```
 
-### 1.4.3 Các vòng lặp For / While / Foreach
+### 4.3 Các vòng lặp For / While / Foreach
 ```
 // For
 for ($i = 1; $i <= 5; $i++) {
@@ -155,7 +155,7 @@ foreach ($ds as $ten) {
 }
 ```
 
-### 1.5 Hàm
+### 5 Hàm
 - Định nghĩa hàm, ví dụ:
 ``` 
 function chao($ten) {
@@ -172,9 +172,8 @@ function cong($a, $b = 10) {
 
 echo cong(5); // 15
 ```
-### 1.6 Vai trò của PHP trong phát triển ứng dụng web
-1. Phổ biến: Hơn 70% các website trên Internet sử dụng PHP (ví dụ: Facebook, Wikipedia ban đầu).
-2. Dễ học, dễ dùng: Cú pháp đơn giản, gần gũi.
-3. Hệ sinh thái lớn: Nhiều framework mạnh mẽ như Laravel, Symfony, CodeIgniter.
-4. Tích hợp tốt với CSDL: Đặc biệt là MySQL.
-5. Chi phí thấp: Hoạt động tốt trên server rẻ, miễn phí hosting cũng hỗ trợ PHP.
+### 6. Giới thiệu về Laravel
+
+### 7. Cài đặt môi trường phát triển Laravel
+
+### 8. Cấu trúc mã nguồn Laravel
