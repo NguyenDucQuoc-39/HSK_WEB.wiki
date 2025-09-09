@@ -6,11 +6,15 @@
 - Routing có phân loại yêu cầu như Xem (GET) hay Gửi (POST), Xóa (DELETE)...
 - Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng vì không có route nào được định nghĩa để xử lý yêu cầu.
 ### Code 
-- ví dụ xác định đường dẫn truy cập đến trang chủ là 'dashboard' :
+- ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' :
 ```
-Route::get('/dashboard', function () {
-    return view('dashboard');
-}
+Route::middleware('auth')->group(function () {
+    // phương thức edit của ProfileController để hiển thị trang chỉnh sửa thông tin cá nhân
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    //  gửi form cập nhật thông tin, Laravel gọi phương thức update của ProfileController.
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    //  xóa tài khoản, Laravel gọi phương thức destroy của ProfileController
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 ```
 ### 2. Controller in Laravel
 - Controllers xử lý các yêu cầu HTTP đến và trả về phản hồi. Khi có yêu cầu HTTP đến URL cụ thể thì Routing sẽ tìm Controller nào được gọi để xử lý yêu cầu đó.
