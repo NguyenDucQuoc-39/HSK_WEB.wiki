@@ -8,15 +8,16 @@
 ### Code 
 - ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' :
 ```
+<?php
 Route::middleware('auth')->group(function () {
 
     // phương thức edit của ProfileController để hiển thị trang chỉnh sửa thông tin cá nhân
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 
-    //  gửi form cập nhật thông tin, Laravel gọi phương thức update của ProfileController.
+    //  gửi form cập nhật thông tin, gọi phương thức update của ProfileController.
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
-    //  xóa tài khoản, Laravel gọi phương thức destroy của ProfileController
+    //  xóa tài khoản, gọi phương thức destroy của ProfileController
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 ```
 ### 2. Controller in Laravel
@@ -26,7 +27,6 @@ Route::middleware('auth')->group(function () {
 - Ví dụ về Controller (xử lý logic) cho phần Hồ Sơ Cá Nhân:
 ```
 <?php
-// ...existing code...
 public function edit(Request $request)
 {
     // Lấy thông tin user hiện tại và truyền sang view
@@ -48,11 +48,12 @@ public function destroy(Request $request)
     $request->user()->delete();
     return redirect('/')->with('status', 'Account deleted!');
 }
-// ...existing code...
 ```
 ### 3. View in Laravel
 - View là các template Blade được sử dụng để tạo ra HTML hiển thị nội dung cho người dùng.
 - Để dùng View trong Laravel thì phải trả nó về từ phương thức Controller, Controller sẽ quyết định thông tin nào được gửi và hiện thị ở View.
+### Code
+- Ví dụ View (giao diện) cho Hồ Sơ Cá Nhân trong file ```edit.blade.php```
 
 ### 4. Database Migrations
 
