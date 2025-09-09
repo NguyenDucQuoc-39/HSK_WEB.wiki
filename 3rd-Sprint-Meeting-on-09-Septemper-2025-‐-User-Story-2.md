@@ -2,7 +2,9 @@
 ## Chương 2: Xây dụng ứng dụng web với Laravel Khóa Coursera (Khóa 1)
 ### 1. Routing in Lavarel
 - Routing xác định đường dẫn người dùng truy cập dựa trên URL và phương thức HTTP.
-- Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng.
+- > Khi người dùng truy cập vào URL cụ thể thì route sẽ chỉ định phản hổi cho từng URL.
+- > Routing có phân loại yêu cầu như Xem (GET) hay Gửi (POST), Xóa (DELETE)...
+- Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng vì không có route nào được định nghĩa để xử lý yêu cầu.
 ### 2. Controller in Laravel
 - Controllers xử lý các yêu cầu HTTP đến và trả về phản hồi. Khi có yêu cầu HTTP đến URL cụ thể thì Routing sẽ tìm Controller nào được gọi để xử lý yêu cầu đó.
 ### 3. View in Laravel
