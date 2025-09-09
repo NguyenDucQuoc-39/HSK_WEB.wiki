@@ -5,7 +5,7 @@
 
 # 3rd Sprint Meeting on 09 Septemper 2025
 1. Routing trong Laravel
-- Routing xác định ứng dụng phản hồi với yêu cầu của người dùng dựa trên URL và phương thức HTTP.
+- Routing xác định đường dẫn người dùng truy cập dựa trên URL và phương thức HTTP.
 - Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng.
 
 2. Controller trong Laravel
