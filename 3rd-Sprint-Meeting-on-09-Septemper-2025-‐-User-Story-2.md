@@ -10,6 +10,8 @@
 - Controllers sẽ làm các tác vụ như truy xuất CSDL hoặc xác thực đầu vào của người dùng...
 
 ### 3. View in Laravel
+- View là các template Blade được sử dụng để tạo ra HTML hiển thị nội dung cho người dùng.
+- Để dùng View trong Laravel thì phải trả nó về từ phương thức Controller, Controller sẽ quyết định thông tin nào được gửi và hiện thị ở View.
 
 ### 4. Database Migrations
 
