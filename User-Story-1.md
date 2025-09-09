@@ -1,6 +1,6 @@
 # PHP Programming
 ## Chương 1: Giới thiệu về PHP và Laravel Khóa Coursera (Khóa 1) 
-### 1 Giới thiệu về PHP
+### 1. Giới thiệu về PHP
 ### Định nghĩa:
 - PHP (Hypertext Preprocessor) là một ngôn ngữ lập trình kịch bản mã nguồn mở được sử dụng chủ yếu để phát triển web động. Nó có thể được nhúng trực tiếp vào mã HTML, giúp tạo ra các trang web có nội dung thay đổi linh hoạt thay vì chỉ hiển thị nội dung tĩnh.
 
@@ -10,7 +10,7 @@
 - Hỗ trợ đa dạng cơ sở dữ liệu: MySQL, PostgreSQL, Oracle, ...
 - Cộng đồng lớn: cung cấp nhiều tài liệu, diễn đàn và hỗ trợ.
 
-### 2 Cú pháp PHP
+### 2. Cú pháp PHP
 ### 2.1 Thẻ PHP
 - Mọi chương trình PHP bắt đầu và kết thúc bằng một thẻ PHP  `<?php` và `?>`. Ví dụ:
 
@@ -38,7 +38,7 @@
   echo "Tên của tôi là " . $name . " và tôi " . $age . " tuổi.";
 ?>
 ```
-### 3 Các kiểu dữ liệu cơ bản
+### 3. Các kiểu dữ liệu cơ bản
 ### 3.1 String (chuỗi)
 - Là tập hợp ký tự, đặt trong dấu nháy đơn ' ' hoặc nháy kép " ". Ví dụ:
 ```
@@ -110,7 +110,7 @@ class Nguoi {
 $ng = new Nguoi("Quoc");
 echo $ng->chao(); // Xin chào, tôi là Quoc
 ```
-### 4 Cấu trúc điều khiển
+### 4. Cấu trúc điều khiển
 ### 4.1 If - Else
 ```
 if ($tuoi >= 18) {
@@ -155,7 +155,7 @@ foreach ($ds as $ten) {
 }
 ```
 
-### 5 Hàm
+### 5. Hàm
 - Định nghĩa hàm, ví dụ:
 ``` 
 function chao($ten) {
