@@ -5,7 +5,7 @@
 - Khi người dùng truy cập vào URL cụ thể thì route sẽ chỉ định phản hổi cho từng URL.
 - Routing có phân loại yêu cầu như Xem (GET) hay Gửi (POST), Xóa (DELETE)...
 - Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng vì không có route nào được định nghĩa để xử lý yêu cầu.
-- Ví dụ xác định đường dẫn truy cập đến trang chủ là 'dashboard' :
+### Code ví dụ xác định đường dẫn truy cập đến trang chủ là 'dashboard' :
 ```
 Route::get('/dashboard', function () {
     return view('dashboard');
