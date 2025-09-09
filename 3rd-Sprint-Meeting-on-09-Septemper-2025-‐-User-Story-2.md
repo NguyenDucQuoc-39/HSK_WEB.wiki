@@ -6,7 +6,7 @@
 - Routing có phân loại yêu cầu như Xem (GET) hay Gửi (POST), Xóa (DELETE)...
 - Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng vì không có route nào được định nghĩa để xử lý yêu cầu.
 ### Code 
-- ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' trong file ```web.php```:
+- Ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' trong file ```web.php```:
 ```
 <?php
 Route::middleware('auth')->group(function () {
@@ -53,7 +53,26 @@ public function destroy(Request $request)
 - View là các template Blade được sử dụng để tạo ra HTML hiển thị nội dung cho người dùng.
 - Để dùng View trong Laravel thì phải trả nó về từ phương thức Controller, Controller sẽ quyết định thông tin nào được gửi và hiện thị ở View.
 ### Code
-- Ví dụ View (giao diện) cho Hồ Sơ Cá Nhân trong file ```edit.blade.php```
+- Ví dụ View (giao diện) cho Hồ Sơ Cá Nhân trong file ```edit.blade.php```:
+```
+<?php
+{{-- Hiển thị form chỉnh sửa thông tin cá nhân --}}
+<form method="POST" action="{{ route('profile.update') }}">
+    @csrf
+    @method('PATCH')
+    <input type="text" name="name" value="{{ $user->name }}">
+    <input type="email" name="email" value="{{ $user->email }}">
+    <button type="submit">Cập nhật</button>
+</form>
+
+{{-- Nút xóa tài khoản --}}
+<form method="POST" action="{{ route('profile.destroy') }}">
+    @csrf
+    @method('DELETE')
+    <button type="submit">Xóa tài khoản</button>
+</form>
+```
+
 
 ### 4. Database Migrations
 
