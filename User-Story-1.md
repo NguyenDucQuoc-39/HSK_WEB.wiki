@@ -14,7 +14,7 @@
 ### 1.2.1 Thẻ PHP
 - Mọi chương trình PHP bắt đầu và kết thúc bằng một thẻ PHP  `<?php` và `?>`. Ví dụ:
 
-```php
+```
 <?php
   // Mã PHP của bạn
   echo "Hello, World!";
@@ -23,15 +23,15 @@
 
 ### 1.2.2 Câu lệnh và dấu chấm phẩy
 - Mỗi câu lệnh trong PHP đều kết thúc bằng dấu chấm phẩy (;). Nó đóng vai trò như một bộ phân cách, cho phép bạn viết nhiều câu lệnh trên cùng một dòng.
-```php
+```
 <?php
   echo "Đây là câu lệnh thứ nhất.";
   echo " Đây là câu lệnh thứ hai.";
 ?>
 ```
 ### 1.2.3 Biến
-- Biến trong PHP bắt đầu bằng ký tự $ và có thể chứa các giá trị như chuỗi, số, mảng, ...
-```php
+- Biến trong PHP bắt đầu bằng ký tự $ và có thể chứa các giá trị như chuỗi, số, mảng. Ví dụ:
+```
 <?php
   $name = "Nguyễn Đức Quốc";
   $age = 21;
@@ -39,9 +39,9 @@
 ?>
 ```
 ### 1.3 Các kiểu dữ liệu cơ bản
-### 1.3.1 String(chuỗi)
-- Là tập hợp ký tự, đặt trong dấu nháy đơn ' ' hoặc nháy kép " ".
-```php
+### 1.3.1 String (chuỗi)
+- Là tập hợp ký tự, đặt trong dấu nháy đơn ' ' hoặc nháy kép " ". Ví dụ:
+```
 <?php
 $ten = "Nguyễn Đức Quốc";
 $loichao = 'Xin chào';
@@ -52,7 +52,64 @@ echo $loichao . " " . $ten; // Xin chào Nguyễn Đức Quốc
 ```
 echo "Tôi tên là $ten"; // Tôi tên là Nguyễn Đức Quốc
 ```
+### 1.3.2 Integer (Số Nguyên)
+- Là số nguyên, dương hoặc âm, không có phần thập phân. Ví dụ:
+```
+<?php
+$tuoi = 21;
+echo $tuoi; // 21
+```
+### 1.3.3 Float / Double (Số thực)
+- Là số có phần thập phân. Ví dụ:
+```  
+<?php
+$pi = 3.14159;
+$soAm = -1.25;
 
+echo $pi + $soAm; // 1.89159
+```
+### 1.3.4 Boolean
+- Chỉ có hai giá trị: true hoặc false. Thường dùng trong điều kiện. Ví dụ:
+```
+<?php
+$kiemtra = true;
+
+if ($kiemtra) {
+    echo "Điều kiện đúng!";
+} else {
+    echo "Sai rồi!";
+}
+```
+### 1.3.5 Array (Mảng)
+- Mảng là tập hợp nhiều giá trị. Ví dụ:
+```
+<?php
+$mang = ["Táo", "Cam", "Chuối"];
+echo $mang[1]; // Cam
+```
+- Mảng kết hợp (Associative Array)
+```
+<?php
+$sinhvien = ["ten" => "Quoc", "tuoi" => 20];
+echo $sinhvien["ten"]; // Quoc
+```
+### 1.3.6 Object (Đối tượng)
+- Được tạo từ **class** trong PHP.
+```
+<?php
+class Nguoi {
+    public $ten;
+    function __construct($ten) {
+        $this->ten = $ten;
+    }
+    function chao() {
+        return "Xin chào, tôi là " . $this->ten;
+    }
+}
+
+$ng = new Nguoi("Quoc");
+echo $ng->chao(); // Xin chào, tôi là Quoc
+```
 
 ### 1.4 Cấu trúc điều khiển
 ### 1.5 Hàm
