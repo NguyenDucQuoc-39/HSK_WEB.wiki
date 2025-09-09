@@ -110,7 +110,71 @@ class Nguoi {
 $ng = new Nguoi("Quoc");
 echo $ng->chao(); // Xin chào, tôi là Quoc
 ```
-
 ### 1.4 Cấu trúc điều khiển
+### 1.4.1 If - Else
+```
+if ($tuoi >= 18) {
+    echo "Đủ tuổi.";
+} else {
+    echo "Chưa đủ tuổi.";
+}
+```
+### 1.4.2 Switch
+``` 
+$ngay = "Thứ 2";
+switch ($ngay) {
+    case "Thứ 2":
+        echo "Đầu tuần!";
+        break;
+    case "Thứ 6":
+        echo "Sắp cuối tuần!";
+        break;
+    default:
+        echo "Ngày bình thường.";
+}
+```
+
+### 1.4.3 Các vòng lặp For / While / Foreach
+```
+// For
+for ($i = 1; $i <= 5; $i++) {
+    echo $i;
+}
+
+// While
+$j = 1;
+while ($j <= 5) {
+    echo $j;
+    $j++;
+}
+
+// Foreach
+$ds = ["A", "B", "C"];
+foreach ($ds as $ten) {
+    echo $ten;
+}
+```
+
 ### 1.5 Hàm
+- Định nghĩa hàm, ví dụ:
+``` 
+function chao($ten) {
+    return "Xin chào, $ten!";
+}
+
+echo chao("Nam");
+```
+- Hàm có tham số mặc định, ví dụ:
+```
+function cong($a, $b = 10) {
+    return $a + $b;
+}
+
+echo cong(5); // 15
+```
 ### 1.6 Vai trò của PHP trong phát triển ứng dụng web
+1. Phổ biến: Hơn 70% các website trên Internet sử dụng PHP (ví dụ: Facebook, Wikipedia ban đầu).
+2. Dễ học, dễ dùng: Cú pháp đơn giản, gần gũi.
+3. Hệ sinh thái lớn: Nhiều framework mạnh mẽ như Laravel, Symfony, CodeIgniter.
+4. Tích hợp tốt với CSDL: Đặc biệt là MySQL.
+5. Chi phí thấp: Hoạt động tốt trên server rẻ, miễn phí hosting cũng hỗ trợ PHP.
