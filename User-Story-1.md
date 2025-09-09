@@ -38,7 +38,22 @@
   echo "Tên của tôi là " . $name . " và tôi " . $age . " tuổi.";
 ?>
 ```
+### 1.3 Các kiểu dữ liệu cơ bản
+### 1.3.1 String(chuỗi)
+- Là tập hợp ký tự, đặt trong dấu nháy đơn ' ' hoặc nháy kép " ".
+```php
+<?php
+$ten = "Nguyễn Đức Quốc";
+$loichao = 'Xin chào';
 
-### 1.3 Cấu trúc điều khiển
-### 1.4 Hàm
-### 1.5 Vai trò của PHP trong phát triển ứng dụng web
+echo $loichao . " " . $ten; // Xin chào Nguyễn Đức Quốc
+```
+- Dùng dấu nháy kép " " có thể nội suy biến:
+```
+echo "Tôi tên là $ten"; // Tôi tên là Nguyễn Đức Quốc
+```
+
+
+### 1.4 Cấu trúc điều khiển
+### 1.5 Hàm
+### 1.6 Vai trò của PHP trong phát triển ứng dụng web
