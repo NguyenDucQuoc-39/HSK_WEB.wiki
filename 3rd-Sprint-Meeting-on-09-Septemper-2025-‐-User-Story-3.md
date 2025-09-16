@@ -73,7 +73,7 @@ public function destroy(Request $request)
 </form>
 ```
 ### 4. Database Migrations
-- Khái niệm:
+- Khái niệm DataBase Model:
 Là một Class, là một đối tượng 
 Đối tượng được miêu tả thông qua các biến thành viên và các phương thức hoạt động.
 
@@ -92,6 +92,34 @@ class HskTest extends Model
         return $this->hasMany(HskQuestion::class);
     }
 }
+```
+- Khái niệm Migrations Model
+cho phép tạo, sửa đổi và xóa các bảng trong cơ sở dữ liệu thông qua mã nguồn thay vì phải thực hiện các thao tác trực tiếp trên cơ sở dữ liệu.
+Mỗi migration được định nghĩa trong một tệp PHP và chứa hai phương thức chính: ```up``` và ```down```.
+- Phương thức ```up```: Được sử dụng để thực hiện các thay đổi trong cơ sở dữ liệu, chẳng hạn như tạo bảng mới hoặc thêm cột vào bảng hiện có
+- Phương thức``` down```: Được sử dụng để hoàn tác các thay đổi mà phương thức```up``` đã thực hiện. Điều này hữu ích khi cần quay lại trạng thái trước đó của cơ sở dữ liệu.
+ 
+### Code
+- Ví dụ:
+```
+ public function up(): void
+    {
+        Schema::create('hsk_tests', function (Blueprint $table) {
+            $table->id();
+            $table->string('level'); //HSK1-2-3
+            $table->string('time_limit'); //e.g. 60 minutes
+            $table->string('total_questions'); //e.g. 30 questions
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('hsk_tests');
+    }
 ```
 
 ### 5. Eloquent ORM in Laravel
