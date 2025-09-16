@@ -76,6 +76,7 @@ public function destroy(Request $request)
 - Khái niệm:
 Là một Class, là một đối tượng 
 Đối tượng được miêu tả thông qua các biến thành viên và các phương thức
+
 - Laravel hỗ trợ nhiều loại cơ sở dữ liệu như MySQL, PostgreSQL, SQLite, và SQL Server, cho phép bạn dễ dàng kết nối và tương tác với chúng.
 ### Code
 
