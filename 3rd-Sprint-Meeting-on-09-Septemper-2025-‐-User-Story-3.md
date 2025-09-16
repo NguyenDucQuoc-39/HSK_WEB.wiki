@@ -77,10 +77,9 @@ public function destroy(Request $request)
 Là một Class, là một đối tượng 
 Đối tượng được miêu tả thông qua các biến thành viên và các phương thức hoạt động.
 
-Ví dụ: 
-Người dùng, Bài Kiểm Tra, Cấp Độ, ...
 
 ### Code
+- Ví dụ: Bài kiểm tra gồm: cấp độ, thời gian, tổng số câu hỏi.
 ```
 class HskTest extends Model
 {
