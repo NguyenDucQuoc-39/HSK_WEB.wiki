@@ -73,7 +73,7 @@ public function destroy(Request $request)
 </form>
 ```
 ### 4. Database Migrations
-- Khái niệm DataBase Model:
+- Khái niệm **DataBase Model**:
 Là một Class, là một đối tượng 
 Đối tượng được miêu tả thông qua các biến thành viên và các phương thức hoạt động.
 
@@ -93,10 +93,11 @@ class HskTest extends Model
     }
 }
 ```
-- Khái niệm Migrations Model
-cho phép tạo, sửa đổi và xóa các bảng trong cơ sở dữ liệu thông qua mã nguồn thay vì phải thực hiện các thao tác trực tiếp trên cơ sở dữ liệu.
-Mỗi migration được định nghĩa trong một tệp PHP và chứa hai phương thức chính: ```up``` và ```down```.
+- Khái niệm **Migrations Model**: 
+Cho phép tạo, sửa đổi và xóa các bảng trong cơ sở dữ liệu thông qua mã nguồn thay vì phải thực hiện các thao tác trực tiếp trên cơ sở dữ liệu. Mỗi migration được định nghĩa trong một tệp PHP và chứa hai phương thức chính: ```up``` và ```down```.
+
 - Phương thức ```up```: Được sử dụng để thực hiện các thay đổi trong cơ sở dữ liệu, chẳng hạn như tạo bảng mới hoặc thêm cột vào bảng hiện có
+
 - Phương thức``` down```: Được sử dụng để hoàn tác các thay đổi mà phương thức```up``` đã thực hiện. Điều này hữu ích khi cần quay lại trạng thái trước đó của cơ sở dữ liệu.
  
 ### Code
