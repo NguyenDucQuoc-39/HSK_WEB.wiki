@@ -75,11 +75,25 @@ public function destroy(Request $request)
 ### 4. Database Migrations
 - Khái niệm:
 Là một Class, là một đối tượng 
-Đối tượng được miêu tả thông qua các biến thành viên và các phương thức
+Đối tượng được miêu tả thông qua các biến thành viên và các phương thức hoạt động.
 
-- Laravel hỗ trợ nhiều loại cơ sở dữ liệu như MySQL, PostgreSQL, SQLite, và SQL Server, cho phép bạn dễ dàng kết nối và tương tác với chúng.
+Ví dụ: 
+Người dùng, Bài Kiểm Tra, Cấp Độ, ...
+
 ### Code
+```
+class HskTest extends Model
+{
+    use HasFactory;
 
+    protected $fillable = ['level', 'time_limit', 'total_questions'];
+
+    public function questions()
+    {
+        return $this->hasMany(HskQuestion::class);
+    }
+}
+```
 
 ### 5. Eloquent ORM in Laravel
 
