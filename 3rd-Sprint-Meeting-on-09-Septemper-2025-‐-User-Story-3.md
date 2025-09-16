@@ -75,6 +75,8 @@ public function destroy(Request $request)
 
 
 ### 4. Database Migrations
+- Cơ sở dữ liệu là một tập hợp có tổ chức của dữ liệu, thường được lưu trữ và quản lý bằng hệ quản trị cơ sở dữ liệu (DBMS). Trong Laravel, cơ sở dữ liệu thường được sử dụng để lưu trữ thông tin như người dùng, sản phẩm, đơn hàng, v.v.
+- Laravel hỗ trợ nhiều loại cơ sở dữ liệu như MySQL, PostgreSQL, SQLite, và SQL Server, cho phép bạn dễ dàng kết nối và tương tác với chúng.
 
 ### 5. Eloquent ORM in Laravel
 
