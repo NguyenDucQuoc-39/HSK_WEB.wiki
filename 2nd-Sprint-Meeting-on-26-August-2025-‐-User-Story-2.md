@@ -173,7 +173,16 @@ function cong($a, $b = 10) {
 echo cong(5); // 15
 ```
 ### 6. Giới thiệu về Laravel
+- Laravel là một framework PHP mã nguồn mở được phát triển theo mô hình MVC (Model – View – Controller). Lập trình viên xây dựng ứng dụng web nhanh chóng, dễ bảo trì với cú pháp rõ ràng, hỗ trợ nhiều tính năng mạnh như Routing, Authentication, Migration, Eloquent ORM, Blade Template và Artisan CLI.
 
 ### 7. Cài đặt môi trường phát triển Laravel
+1. Cài đặt các công cụ cần thiết:
+- PHP ≥ 8.1
+- Composer (trình quản lý thư viện PHP)
+- MySQL hoặc MariaDB (hệ quản trị cơ sở dữ liệu)
+- XAMPP hoặc Laragon (tạo môi trường server cục bộ)
+
+2. Cài đặt Laravel
+```composer create-project laravel/laravel ten_du_an```
 
 ### 8. Cấu trúc mã nguồn Laravel
