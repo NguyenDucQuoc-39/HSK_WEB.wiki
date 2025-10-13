@@ -205,6 +205,9 @@ public function destroy(Request $request)
     </main>
 </div>
 ```
+- Giao diện:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2b165a75-1e2b-4b07-8196-7891443f6b6a" />
+
 ### 4. Database Migrations
 - Khái niệm **DataBase Model**:
 Là một Class, là một đối tượng 
