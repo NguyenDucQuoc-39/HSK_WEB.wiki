@@ -215,7 +215,7 @@ Là một Class, là một đối tượng
 
 
 ### Code
-- Ví dụ: Bài kiểm tra gồm: cấp độ, thời gian, tổng số câu hỏi.
+- Ví dụ: Một Từ Vựng bao gồm.
 ```
 class HskTest extends Model
 {
