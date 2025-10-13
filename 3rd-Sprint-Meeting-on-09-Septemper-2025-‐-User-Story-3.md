@@ -215,17 +215,32 @@ Là một Class, là một đối tượng
 
 
 ### Code
-- Ví dụ: Một Từ Vựng bao gồm.
+- Ví dụ: Một Từ Vựng bao gồm chữ cứng, phiên âm, loại từ, nghĩa...
 ```
-class HskTest extends Model
+class Vocabulary extends Model
 {
+    // Sử dụng trait HasFactory để hỗ trợ tạo dữ liệu mẫu (factory) cho model này
     use HasFactory;
 
-    protected $fillable = ['level', 'time_limit', 'total_questions'];
+    // Khai báo các trường có thể gán giá trị hàng loạt (mass assignment)
+    protected $fillable = [
+        'word',        // Từ vựng
+        'pinyin',      // Phiên âm
+        'word_type',   // Loại từ (danh từ, động từ, ...)
+        'meaning',     // Nghĩa của từ
+        'level_id',    // Khóa ngoại liên kết với bảng HskLevel
+    ];
 
-    public function questions()
+    // Định nghĩa quan hệ: Vocabulary thuộc về một HskLevel
+    public function level()
     {
-        return $this->hasMany(HskQuestion::class);
+        return $this->belongsTo(HskLevel::class, 'level_id');
+    }
+
+    // Định nghĩa quan hệ: Vocabulary có nhiều VocabularyExample
+    public function examples()
+    {
+        return $this->hasMany(VocabularyExample::class);
     }
 }
 ```
@@ -239,13 +254,20 @@ Cho phép tạo, sửa đổi và xóa các bảng trong cơ sở dữ liệu th
 ### Code
 - Ví dụ:
 ```
- public function up(): void
+ return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+
+    public function up(): void
     {
-        Schema::create('hsk_tests', function (Blueprint $table) {
+        Schema::create('vocabulary_examples', function (Blueprint $table) {
             $table->id();
-            $table->string('level'); //HSK1-2-3
-            $table->string('time_limit'); //e.g. 60 minutes
-            $table->string('total_questions'); //e.g. 30 questions
+            $table->foreignId('vocabulary_id')->constrained()->onDelete('cascade');
+            $table->text('sentence');      // Ví dụ bằng chữ Hán
+            $table->text('pinyin')->nullable();       // Pinyin của ví dụ
+            $table->text('meaning');       // Nghĩa tiếng Việt của ví dụ
             $table->timestamps();
         });
     }
@@ -255,11 +277,26 @@ Cho phép tạo, sửa đổi và xóa các bảng trong cơ sở dữ liệu th
      */
     public function down(): void
     {
-        Schema::dropIfExists('hsk_tests');
+        Schema::dropIfExists('vocabulary_examples');
     }
+};
+
 ```
 
 ### 5. Eloquent ORM in Laravel
+- Định nghĩa: Eloquent ORM trong Laravel là thư viện quản lý cơ sở dữ liệu theo hướng đối tượng (Object Relational Mapping – ORM), giúp bạn làm việc với dữ liệu trong database một cách tự nhiên như làm việc với các đối tượng (object) trong PHP, thay vì phải viết truy vấn SQL thủ công.
+- Hiểu đơn giản: Eloquent biến mỗi bảng (table) trong database thành một Model (class PHP). Mỗi dòng dữ liệu (record) trong bảng sẽ tương ứng với một object của Model đó.
+
+### Ví dụ:
+Thay vì viết:
+``` INSERT INTO vocabularies (word, pinyin, meaning) VALUES ('你好', 'nǐ hǎo', 'Xin chào'); ```
+-> Dùng Eloquent:
+```Vocabulary::create([
+    'word' => '你好',
+    'pinyin' => 'nǐ hǎo',
+    'word_type' => 'Động từ',
+]);
+```
 
 ### 6. Middleware 
 
