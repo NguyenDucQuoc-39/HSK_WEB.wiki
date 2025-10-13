@@ -183,6 +183,27 @@ echo cong(5); // 15
 - XAMPP hoặc Laragon (tạo môi trường server cục bộ)
 
 2. Cài đặt Laravel
-```composer create-project laravel/laravel ten_du_an```
+- ```composer create-project laravel/laravel ten_du_an```
+Hoặc là:
+- ```laravel new ten_du_an```
+
+3. Chạy dự án:
+- ``` php artisan serve ```
+Truy cập trình duyệt tại địa chỉ http://127.0.0.1:8000/
 
 ### 8. Cấu trúc mã nguồn Laravel
+- Cấu trúc mã nguồn của Laravel như sau:
+```
+laravel_project/
+│
+├── app/                 → Chứa mã nguồn chính (Models, Controllers, Middleware, ...)
+├── bootstrap/           → Khởi tạo framework
+├── config/              → Các file cấu hình
+├── database/            → Migration, Seeder, Factory
+├── public/              → Tài nguyên công khai (index.php, CSS, JS)
+├── resources/           → View (Blade), file ngôn ngữ, asset gốc
+├── routes/              → Định nghĩa các tuyến đường (web.php, api.php)
+├── storage/             → Log, cache, file upload
+├── tests/               → Mã kiểm thử
+└── vendor/              → Thư viện cài qua Composer
+```
