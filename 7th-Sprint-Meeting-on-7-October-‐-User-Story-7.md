@@ -1,27 +1,31 @@
-# PHP Programming
-## Chương 3: Tích hợp PHP với Laravel Khóa Coursera (Khóa 1)
-### 1. Implementing PHP Libraries in Laravel
 
-### 2. CSRF Protection and Session Security
+# Sprint 7 – RESTful API & API Controller (Tuần 7)
 
-### 3. Validating user input in Laravel
+## Mục tiêu
+- Mở API cho tài nguyên **vocabularies** (CRUD đầy đủ).
+- API **trả JSON**, dùng **HTTP status code** chuẩn và có **validate** đầu vào.
 
-### 4. Developing Restful API in Laravel
-- Định nghĩa: RESTful API là kiểu thiết kế giúp trao đổi dữ liệu qua giao thức HTTP.
-Mỗi tài nguyên (ví dụ: “Từ vựng”) được truy cập thông qua endpoint URL và các HTTP method
-### Ví dụ:
-```
+---
+
+## Nội dung cần làm
+- Khai báo **routes API** trong `routes/api.php` bằng `Route::apiResource(...)`.
+- Viết **API Controller** (index/show/store/update/destroy) trả JSON + `validate()`.
+
+---
+
+## Code minh chứng 
+
+### 1) `routes/api.php`
+```php
 // routes/api.php
 use App\Http\Controllers\Api\VocabularyController;
 
 Route::apiResource('vocabularies', VocabularyController::class);
-```
-Dòng này tạo ra 5 endpoint RESTful là: lấy danh sách từ vựng, Lấy chi tiết 1 từ, Thêm từ mới, Cập nhật từ, Xóa từ.
+````
 
-### 5. API Controller
-- Định nghĩa: API Controller là nơi viết logic xử lý cho các request mà RESTful API gửi đến.
-### Ví dụ:
-```
+### 2) `app/Http/Controllers/Api/VocabularyController.php`
+
+```php
 // app/Http/Controllers/Api/VocabularyController.php
 namespace App\Http\Controllers\Api;
 
@@ -70,10 +74,27 @@ class VocabularyController extends Controller
     }
 }
 ```
-- Đây là API Controller, nó kế thừa từ ControllerXử lý các request từ RESTful API, trả về dữ liệu JSON, không trả về view HTML. Mỗi hàm (index, store, show, update, destroy) tương ứng với 1 HTTP Method trong RESTful API ở trên
 
-### 6. Function in API Controller
+---
 
-### 7. Validating Functions in API Controller
+## Demo cần có
 
-### 8. API Development in Laravel
+* **Postman/Insomnia** chạy đủ 5 endpoint:
+
+  * `GET  /api/vocabularies` → 200, trả JSON list.
+  * `GET  /api/vocabularies/{id}` → 200 (hoặc 404 nếu không tồn tại).
+  * `POST /api/vocabularies` → 201, body có `word`, `meaning`.
+  * `PUT  /api/vocabularies/{id}` → 200.
+  * `DELETE /api/vocabularies/{id}` → 204.
+* Chèn ảnh log/response vào wiki:
+  `docs/images/week7/api-list.png`, `api-show.png`, `api-create-201.png`, `api-update-200.png`, `api-delete-204.png`.
+
+---
+
+## Definition of Done (Tuần 7)
+
+* `routes/api.php` có `Route::apiResource('vocabularies', ...)` hoạt động. (
+* `VocabularyController` (API) đủ 5 action, **trả JSON** + **validate** như trên. 
+
+```
+
