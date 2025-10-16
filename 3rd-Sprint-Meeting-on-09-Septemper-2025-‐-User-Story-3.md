@@ -7,7 +7,7 @@
 - Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng vì không có route nào được định nghĩa để xử lý yêu cầu.
 ### Code 
 - Ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' trong file ```web.php```:
-```
+```php
 <?php
 Route::middleware('auth')->group(function () {
 
