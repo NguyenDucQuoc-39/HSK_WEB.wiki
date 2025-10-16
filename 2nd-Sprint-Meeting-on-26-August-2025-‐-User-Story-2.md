@@ -7,7 +7,7 @@
 
 ---
 
-## 1) PHP nền tảng — nội dung cần học (kèm điểm cần nhớ)
+## 1) PHP nền tảng — nội dung cần học
 - **Cú pháp tối thiểu**: `<?php ... ?>`, câu lệnh kết thúc `;`, comment `//`, `/* ... */`, in ra `echo`, `print`.  
   *Mục tiêu*: đọc được file PHP, biết cách in/log để kiểm tra.
 - **Biến & kiểu dữ liệu**: `$var` (phân biệt hoa/thường); các kiểu `int`, `float`, `string`, `bool`, `array`.  
@@ -35,7 +35,7 @@
     > Tránh gọi `env()` trực tiếp trong view; ưu tiên `config()` để an toàn & cache được.
 ---
 
-## 3) Cách chạy dự án (trích nguyên văn từ README của repo)
+## 3) Cách chạy dự án
 ```bash
 # 1) Clone project
 git clone https://github.com/<username>/hsk_web.git
@@ -48,7 +48,7 @@ composer install
 npm install
 npm run dev
 
-# 4) Tạo APP_KEY (nếu README có ghi)
+# 4) Tạo APP_KEY 
 php artisan key:generate
 
 # 5) Chạy server
@@ -65,7 +65,7 @@ php artisan serve
 
 ---
 
-## 5) Cài đặt môi trường phát triển (nếu KHÔNG dùng repo sẵn có)
+## 5) Cài đặt môi trường phát triển 
 
 1. **Công cụ cần thiết**: PHP ≥ 8.1 · Composer · MySQL/MariaDB · XAMPP/Laragon (tùy chọn)
 2. **Tạo dự án mới**
@@ -86,7 +86,7 @@ Truy cập: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
 ---
 
-## 6) Cấu trúc mã nguồn Laravel (tham khảo)
+## 6) Cấu trúc mã nguồn Laravel 
 
 ```text
 laravel_project/
