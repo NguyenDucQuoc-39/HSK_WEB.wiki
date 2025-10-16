@@ -5,6 +5,11 @@
 - Khi người dùng truy cập vào URL cụ thể thì route sẽ chỉ định phản hổi cho từng URL.
 - Routing có phân loại yêu cầu như Xem (GET) hay Gửi (POST), Xóa (DELETE)...
 - Nếu không có Routing thì ứng dụng không biết xử lý yêu cầu gì cho URL cụ thể hoặc sẽ không có phản hồi từ yêu cầu của người dùng vì không có route nào được định nghĩa để xử lý yêu cầu.
+
+- **Khai báo route nhóm tính năng (GET/POST/PUT/DELETE) có middleware `auth`.**
+  - Dùng **route group** với `prefix('on-tap')->name('vocab.')->middleware('auth')`
+  - Đặt **route name** chuẩn: `vocab.index`, `vocab.create`, `vocab.store`, `vocab.edit`, `vocab.update`, `vocab.destroy`
+  - Lưu ý: ngoài `index/store/update/destroy`, **bổ sung thêm** GET `create` và GET `edit` để hiển thị form.
 ### Code 
 - Ví dụ xác định đường dẫn truy cập đến Hồ Sơ Cá Nhân là 'Profile' trong file ```web.php```:
 ```php
@@ -43,6 +48,11 @@ Route::middleware('auth')->group(function () {
 ### 2. Controller in Laravel
 - Controllers xử lý các yêu cầu HTTP đến và trả về phản hồi. Khi có yêu cầu HTTP đến URL cụ thể thì Routing sẽ tìm Controller nào được gọi để xử lý yêu cầu đó.
 - Controllers sẽ làm các tác vụ như truy xuất CSDL hoặc xác thực đầu vào của người dùng...
+- **Tạo Controller (ví dụ `VocabularyController`) với action `index/store/update/destroy`.**
+  - **Chuẩn REST đủ 6 action**: `index`, `create`, `store`, `edit`, `update`, `destroy`
+  - Tuần 3 **dùng dữ liệu mock** (không DB): mảng tĩnh đúng “shape” tuần 4:  
+    `id`, `word`, `pinyin`, `meaning`, `level_id`
+  - Trả về view tương ứng và **set flash message** sau `store/update/destroy`.
 ### Code
 - Ví dụ về Controller (xử lý logic) cho phần Hồ Sơ Cá Nhân trong file ```ProfileController.php```:
 ```
@@ -106,6 +116,10 @@ public function destroy(Request $request)
 ### 3. View & Blade Templating System
 - View là tầng chịu trách nhiệm hiển thị giao diện cho người dùng. Laravel sử dụng Blade, một hệ thống template engine mạnh mẽ, giúp viết HTML gọn gàng và có thể tái sử dụng.
 Tạo một file view tại resources/views/vocabulary/on-tap.blade.php. Nội dung 1 phần của file này sẽ là form để người dùng nhập từ vựng.
+- **Dựng View (Blade): form thêm/sửa từ vựng (word, pinyin, meaning, level...).**
+  - Tách **partial** `vocab/_form.blade.php` để **create** và **edit** dùng chung
+  - Bắt buộc có **`@csrf`** cho mọi form; **`@method('PUT')`/`@method('DELETE')`** khi update/destroy
+  - Hiển thị **flash message** ở layout: `session('success')` / `session('error')`
 ### Code
 - Ví dụ View (giao diện) cho Thêm Từ Vựng trong file ```on-tap.blade.php```:
 ```
