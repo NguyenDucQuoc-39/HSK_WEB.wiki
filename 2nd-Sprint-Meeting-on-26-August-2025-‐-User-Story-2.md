@@ -116,6 +116,11 @@ php artisan migrate
 - Dashboard: /dashboard
 - Profile: /profile
 
+### Giao diện
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/84326cba-27e5-45a4-958f-36dc27d11dc6" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/28b2f514-dffd-42ed-8487-8d1d6929116b" />
+
+
 ## 6) Cấu trúc mã nguồn Laravel 
 
 ```text
