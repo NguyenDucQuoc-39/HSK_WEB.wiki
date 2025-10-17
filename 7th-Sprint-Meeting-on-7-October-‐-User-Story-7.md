@@ -79,7 +79,7 @@ class VocabularyController extends Controller
 
 ## Demo cần có
 
-* **Postman/Insomnia** chạy đủ 5 endpoint:
+* **Thunder Client** chạy đủ 5 endpoint:
 
   * `GET  /api/vocabularies` → 200, trả JSON list.
   * `GET  /api/vocabularies/{id}` → 200 (hoặc 404 nếu không tồn tại).
