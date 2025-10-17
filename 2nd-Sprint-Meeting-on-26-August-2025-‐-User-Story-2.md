@@ -85,6 +85,36 @@ php artisan serve
 Truy cập: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
 ---
+4. cài đặt Laravel Breeze (hệ thống xác thực đơn giản với Tailwind CSS)
+- Cài đặt Laravel Breeze thông qua Composer:
+```php
+composer require laravel/breeze --dev
+```
+- Cài đặt scaffolding Breeze (tạo controllers, views, routes):
+```bash
+php artisan breeze:install
+```
+- Cài đặt dependencies của Node.js và build assets:
+```bash
+npm install
+npm run dev
+```
+- Chạy migration để tạo các bảng cần thiết (users, password_reset_tokens, etc.):
+```
+php artisan migrate
+```
+### Breeze sẽ cài đặt:
+- Controllers xác thực trong ```auth```
+- Views đăng nhập/đăng ký trong ```auth```
+- Routes xác thực trong ```auth.php```
+- Middleware auth bảo vệ routes
+- Layout với Tailwind CSS
+
+### Sau khi cài đặt, bạn sẽ có:
+- Đăng ký: /register
+- Đăng nhập: /login
+- Dashboard: /dashboard
+- Profile: /profile
 
 ## 6) Cấu trúc mã nguồn Laravel 
 
