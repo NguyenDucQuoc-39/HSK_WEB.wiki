@@ -243,7 +243,16 @@ php artisan serve
 ```
 
 * Đăng nhập → vào **/on-tap** (được bảo vệ bởi `auth`).
-* Thêm một từ mới + (tuỳ chọn) thêm ví dụ → nhận **flash message** “Từ vựng và ví dụ đã được thêm thành công!”.
+* Thêm một từ mới + (tuỳ chọn) thêm ví dụ 
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/1b8544cd-f775-4b7f-a495-80a0deff9790" />
+* → nhận **flash message** “Từ vựng và ví dụ đã được thêm thành công!”.
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/707ada1c-a94d-4207-a693-f52b81cbc68a" />
+* Sửa từ vựng
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/f40e8ed6-0164-4380-aa9f-6697ca9b0175" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/c7b0d909-c3dc-4360-b567-753e3b9150cf" />
+
+* Xóa từ vựng
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/371a6499-a825-4fcf-8f45-3e5969ef9d75" />
 
 ---
 
