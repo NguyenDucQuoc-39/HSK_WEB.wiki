@@ -77,24 +77,21 @@ class VocabularyController extends Controller
 
 ---
 
-## Demo cần có
 
-* **Thunder Client** chạy đủ 5 endpoint:
+* **Thunder Client** chạy endpoint:
 
-  * `GET  /api/vocabularies` → 200, trả JSON list.
+  * `GET  /api/vocabularies` → 200
+<img width="1920" height="1032" alt="Image" src="https://github.com/user-attachments/assets/07b67ca3-6431-49c1-8c6f-7b8b7266b2c1" />
   * `GET  /api/vocabularies/{id}` → 200 (hoặc 404 nếu không tồn tại).
-  * `POST /api/vocabularies` → 201, body có `word`, `meaning`.
+<img width="1920" height="1032" alt="Image" src="https://github.com/user-attachments/assets/4b242e14-353f-4bad-8406-fcc8302f73ef" />
+  * `POST /api/vocabularies` → 201 
+<img width="1920" height="1032" alt="Image" src="https://github.com/user-attachments/assets/482858c6-5a2a-4dbb-9baf-2790c04401b5" />
   * `PUT  /api/vocabularies/{id}` → 200.
+<img width="1920" height="1032" alt="Image" src="https://github.com/user-attachments/assets/a4df96f7-4f74-4aed-9311-0b2cb0f9a461" />
   * `DELETE /api/vocabularies/{id}` → 204.
+<img width="1920" height="1032" alt="Image" src="https://github.com/user-attachments/assets/8ebea6d1-2fa6-4dcb-ad61-37cf30b824c6" />
 * Chèn ảnh log/response vào wiki:
-  `docs/images/week7/api-list.png`, `api-show.png`, `api-create-201.png`, `api-update-200.png`, `api-delete-204.png`.
-
----
-
-## Definition of Done (Tuần 7)
-
-* `routes/api.php` có `Route::apiResource('vocabularies', ...)` hoạt động. (
-* `VocabularyController` (API) đủ 5 action, **trả JSON** + **validate** như trên. 
+  ![alt](url)
 
 ```
 
