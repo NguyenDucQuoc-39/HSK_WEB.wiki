@@ -137,5 +137,54 @@ return new class extends Migration
 * **Validation server-side**: nhập thiếu `word`/`pinyin` → bị chặn, hiển thị thông báo lỗi tổng quát/flash theo layout hiện có
 * **Luồng đầy đủ**: login → `/on-tap` → submit hợp lệ → flash “Thành công” (1 ảnh).
 
-```
 
+# Kết nối Aiven và Cloudinary
+
+***
+
+## Kết nối Aiven (Database đám mây)
+
+***
+
+Dự án sử dụng Aiven làm dịch vụ database đám mây cho MySQL, thay vì database local. Aiven cung cấp database managed, scalable, bảo mật cao và dễ dàng tích hợp với Laravel.
+### Tại sao dùng Aiven?
+- Managed Service: Không cần quản lý server database, Aiven tự động backup, scale và bảo mật.
+- Scalability: Dễ dàng nâng cấp plan khi ứng dụng phát triển.
+- Security: Hỗ trợ SSL, encryption, và tuân thủ GDPR.
+- Integration: Tích hợp dễ dàng với Laravel qua PDO.
+
+### Quy trình kết nối chi tiết:
+1. Tạo instance MySQL trên Aiven:
+- Đăng nhập Aiven console (https://console.aiven.io/).
+- Chọn "Create a new service" > MySQL.
+- Chọn region gần nhất (ví dụ: eu-west-1 cho Europe).
+- Đặt tên service (ví dụ: hsk-web-db).
+- Click "Create service". Aiven sẽ provision trong vài phút.
+
+2. Lấy thông tin kết nối:
+- Sau khi tạo, vào tab "Overview" của service.
+- Sao chép thông tin:
+* Host: Ví dụ mysql-8c5868b-hsk-web.g.aivencloud.com
+* Port: 18778
+* Username: Ví dụ avnadmin
+* Password: Sao chép từ "Service password" (hoặc tạo mới).
+* Database name: Ví dụ defaultdb hoặc custom.
+
+3. Cập nhật file .env
+* Thêm cấu hình:
+```php
+DB_CONNECTION=mysql
+DB_HOST=mysql-8c5868b-hsk-web.g.aivencloud.com
+DB_PORT=18778
+DB_DATABASE=defaultdb
+DB_USERNAME=avnadmin
+DB_PASSWORD=your-secure-password-here
+```
+- Lưu ý: Không commit .env vào Git (đã có trong .gitignore).
+
+4. Chạy migration để tạo bảng:
+* Trong terminal, chạy:
+```php artisan migrate```
+
+## Sau khi kết nối thành công trên Aiven, cơ sở dữ liệu đã khởi tạo sẽ được hiển thị ở trạng thái Running:
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/b1595545-70c5-4005-a2ca-40a0502d2f23" />
