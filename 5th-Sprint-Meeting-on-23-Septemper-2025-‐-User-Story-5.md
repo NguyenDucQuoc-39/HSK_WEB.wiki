@@ -188,6 +188,10 @@ public function store(Request $request)
 **Ảnh cần chèn (sau này):**
 
 1. Màn hình đăng nhập.
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/b2ae9a79-ac91-4774-8f17-e6708f5aa50f" />
+
 2. Trang `/on-tap` sau khi login thành công.
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/12138fb9-d165-4d33-b2a8-05bada953acd" />
+
 3. Ảnh flash message xuất hiện sau khi tạo từ vựng.
 
