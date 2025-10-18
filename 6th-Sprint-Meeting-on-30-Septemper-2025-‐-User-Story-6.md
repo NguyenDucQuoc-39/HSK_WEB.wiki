@@ -133,10 +133,8 @@ return new class extends Migration
 
 ---
 
-## Demo cần có
-
-* **CSRF hoạt động**: bỏ `@csrf` → POST bị 419; thêm lại → submit OK (chụp 2 ảnh).
-* **Validation server-side**: nhập thiếu `word`/`pinyin` → bị chặn, hiển thị thông báo lỗi tổng quát/flash theo layout hiện có (1 ảnh).
+* **CSRF hoạt động**: bỏ `@csrf` → POST bị 419; thêm lại → submit OK 
+* **Validation server-side**: nhập thiếu `word`/`pinyin` → bị chặn, hiển thị thông báo lỗi tổng quát/flash theo layout hiện có
 * **Luồng đầy đủ**: login → `/on-tap` → submit hợp lệ → flash “Thành công” (1 ảnh).
 
 ```
